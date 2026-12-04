@@ -20,7 +20,7 @@ const icons = {
   trading: TrendingUp, studio: Gamepad2, rng: Dices, collector: PackageSearch,
 };
 const captions = {
-  response: ["17위", "CCE 2026 본선 · 팀 성과"],
+  response: ["18위", "CCE 2026 본선 · 팀 성과"],
   bytecode: ["Bytecode", "커스텀 VM을 이해하는 과정"],
   protocol: ["DS / 3DS", "레거시 통신을 직접 연결하다"],
   android: ["14 / 14", "HexTree Android Track 완료"],

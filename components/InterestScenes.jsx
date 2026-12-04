@@ -1,4 +1,5 @@
 "use client";
+
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
@@ -6,63 +7,61 @@ import SequenceScene from "./SequenceScene";
 import CyberScene from "./CyberScene";
 
 const scenes = [
-  {id: "forensics", label: "DIGITAL FORENSICS", title: "디지털 포렌식", href: "/work/digital-forensics"},
-  {id: "android", label: "ANDROID SECURITY", title: "Android 앱 분석", href: "/work/android-security"},
-  {id: "reversing", label: "REVERSE ENGINEERING", title: "리버스 엔지니어링", href: "/projects"},
-  {id: "web", label: "WEB HACKING", title: "웹 해킹", href: "/archive"},
-  {id: "fuzzing", label: "FUZZING", title: "퍼징 실습", href: "https://iljae627.github.io/posts/fuzzing101-three-exercises/"},
+  { id: "forensics", title: "디지털 포렌식", description: "파일·디스크·로그에 남은 단서를 연결해 사건의 흐름을 재구성합니다.", href: "/work/digital-forensics", Scene: SequenceScene },
+  { id: "android", title: "Android 앱 분석", description: "앱의 코드와 실행 중 동작을 비교하며 저장소와 컴포넌트의 신뢰 경계를 살펴봅니다.", href: "/work/android-security", Scene: SequenceScene },
+  { id: "reversing", title: "리버스 엔지니어링", description: "바이너리의 명령과 실행 흐름을 읽어 프로그램이 어떻게 동작하는지 분석합니다.", href: "/work/defcon-bbbq", Scene: CyberScene },
+  { id: "web", title: "웹 보안", description: "브라우저와 서버 사이의 요청·응답을 따라가며 입력 검증과 권한 확인을 공부합니다.", href: "/archive", Scene: CyberScene },
+  { id: "fuzzing", title: "퍼징", description: "입력을 바꿔가며 프로그램의 동작 차이와 오류를 관찰합니다.", href: "https://iljae627.github.io/posts/fuzzing101-three-exercises/", Scene: CyberScene },
 ];
-const clamp = value => Math.min(1, Math.max(0, value));
+
+function ScenePreview({ scene }) {
+  const stage = useRef(null);
+  const [control] = useState(() => ({ progress: 0, visible: false, pointerX: 0, pointerY: 0, pointerActive: false }));
+  const { Scene } = scene;
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      control.visible = entry.isIntersecting;
+    });
+    observer.observe(stage.current);
+    return () => observer.disconnect();
+  }, [control]);
+
+  return (
+    <section className="interest-preview" aria-labelledby="scene-title">
+      <div className="interest-summary">
+        <div>
+          <h2 id="scene-title">{scene.title}</h2>
+          <p>{scene.description}</p>
+        </div>
+        <Link className="portfolio-link" href={scene.href}>관련 기록 <ArrowUpRight size={16} aria-hidden="true" /></Link>
+      </div>
+      <label className="interest-scrubber">
+        <span>장면 진행</span>
+        <input type="range" min="0" max="100" defaultValue="0" onChange={event => {
+          control.progress = event.currentTarget.valueAsNumber / 100;
+        }} />
+      </label>
+      <div ref={stage} className="interest-preview-stage">
+        <Scene kind={scene.id} control={control} />
+      </div>
+    </section>
+  );
+}
 
 export default function InterestScenes() {
-  const root = useRef(null);
-  const [active, setActive] = useState(null);
-  const controls = useRef(null);
-  if (!controls.current) controls.current = Object.fromEntries(scenes.map(scene => [scene.id, {progress: 0, visible: false, pointerX: 0, pointerY: 0, pointerActive: false}]));
-  useEffect(() => {
-    const sections = [...root.current.querySelectorAll(".interest-scene")];
-    let frame = 0, current = null;
-    function update() {
-      frame = 0;
-      const height = window.innerHeight;
-      const header = 0;
-      let next = null;
-      for (const section of sections) {
-        const rect = section.getBoundingClientRect();
-        controls.current[section.id].visible = rect.bottom > 0 && rect.top < height;
-        if (rect.bottom < 0 || rect.top > height * 1.5) continue;
-        const reveal = clamp((height - rect.top) / (height * .8));
-        const progress = clamp((header - rect.top) / Math.max(1, rect.height - height + header));
-        controls.current[section.id].progress = progress;
-        section.style.setProperty("--scene-reveal", reveal.toFixed(4));
-        section.style.setProperty("--scene-progress", progress.toFixed(4));
-        if (rect.top <= height * .5 && rect.bottom > height * .5) next = section.id;
-      }
-      if (next !== current) { current = next; setActive(next); }
-    }
-    function schedule() { if (!frame) frame = requestAnimationFrame(update); }
-    update();
-    window.addEventListener("scroll", schedule, {passive: true});
-    window.addEventListener("resize", schedule);
-    return () => {
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      cancelAnimationFrame(frame);
-    };
-  }, []);
+  const [active, setActive] = useState(scenes[0]);
+
   return (
-    <div id="interests" className="interest-scenes" ref={root}>
-      <nav className={`interest-progress ${active ? "is-visible" : ""}`} aria-label="관심 분야" aria-hidden={!active}>
-        {scenes.map((scene, index) => <a key={scene.id} href={`#${scene.id}`} tabIndex={active ? 0 : -1}
-          aria-label={`${index + 1}. ${scene.label}`} aria-current={active === scene.id ? "step" : undefined}><span /></a>)}
-      </nav>
-      {scenes.map(scene => <section className={`interest-scene scene-${scene.id}`} id={scene.id} key={scene.id} aria-labelledby={`${scene.id}-title`}>
-        <div className="interest-stage">
-          <div className="interest-art">{["reversing","web","fuzzing"].includes(scene.id) ? <CyberScene kind={scene.id} control={controls.current[scene.id]}/> : <SequenceScene kind={scene.id} control={controls.current[scene.id]}/>}</div>
-          <div className="interest-copy"><span>{scene.label}</span>{scene.id === 'forensics' ? <h1 id={`${scene.id}-title`}>{scene.title}</h1> : <h2 id={`${scene.id}-title`}>{scene.title}</h2>}</div>
-          <Link className="interest-visit" href={scene.href}>기록 보기 <ArrowUpRight size={15} /></Link>
-        </div>
-      </section>)}
-    </div>
+    <>
+      <div className="interest-picker" role="group" aria-label="살펴볼 관심 분야">
+        {scenes.map(scene => (
+          <button key={scene.id} type="button" aria-pressed={active === scene} onClick={() => setActive(scene)}>
+            {scene.title}
+          </button>
+        ))}
+      </div>
+      <ScenePreview key={active.id} scene={active} />
+    </>
   );
 }

@@ -726,3 +726,158 @@ html:has(.scroll-home) { scroll-padding-top:0; }
  .fuzz-crash { padding:20px 7px; border-radius:10px; }.fuzz-crash strong { font-size:16px; }.fuzz-crash code { font-size:8px; }.fuzz-crash small { font-size:8px; }
  .fuzz-flow { display:none; }
 }
+
+:root { --portfolio-header-height: 72px; }
+
+.portfolio-header { height: var(--portfolio-header-height); }
+.portfolio-header .wordmark { font-size: 21px; }
+.portfolio-header-dark {
+  background: #151514;
+  border-color: #ffffff15;
+  color: #f1eee7;
+}
+.portfolio-header-dark .nav-links a { color: #c5c0b5; }
+.portfolio-header-dark .nav-links a:hover,
+.portfolio-header-dark .nav-links a[aria-current] { color: #fff; }
+.portfolio-header-dark .nav-contact { background: #ffffff0b; border: 1px solid #ffffff25; }
+.portfolio-header-dark .nav-contact:hover { background: #ffffff1a; color: #fff; }
+
+.portfolio-page { padding-block: clamp(44px, 7vw, 92px) 75px; }
+.portfolio-page > h1,
+.portfolio-detail h1 { font-size: clamp(37px, 6vw, 62px); line-height: 1.13; }
+.portfolio-intro {
+  max-width: 60ch;
+  margin-block: 17px 16px;
+  color: #565b60;
+  font-size: clamp(15px, 2vw, 18px);
+}
+.portfolio-section { padding-block: clamp(44px, 7vw, 84px); }
+.portfolio-page > .portfolio-section { padding-bottom: 0; }
+.portfolio-page > .portfolio-section:last-of-type { margin-bottom: 36px; }
+.portfolio-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 19px;
+}
+.portfolio-section-heading h2 { font-size: clamp(24px, 3.5vw, 37px); }
+.portfolio-section-heading p { margin-top: 7px; color: #555955; font-size: 14px; }
+.portfolio-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding-block: 4px;
+  font-size: 14px;
+  font-weight: 650;
+  color: #353732;
+}
+.portfolio-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.portfolio-milestones { list-style: none; margin: 0; padding: 0; }
+.portfolio-milestones li { border-top: 1px solid #dddbd6; }
+.portfolio-milestones li:last-child { border-bottom: 1px solid #dddbd6; }
+.portfolio-milestones a:hover { background: #77735d0b; }
+.portfolio-work-label { color: #626158; font-size: 12px; font-weight: 600; }
+.portfolio-milestones svg { color: #555950; }
+.portfolio-milestones { max-width: 760px; }
+.portfolio-milestones a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 8px;
+}
+.portfolio-milestones time { color: #5f625d; font-size: 13px; font-variant-numeric: tabular-nums; }
+.portfolio-contact-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.footer > div { margin-left: 0; font-size: 12px; }
+
+.portfolio-detail .detail-back { margin-bottom: 26px; }
+.portfolio-detail-head {
+  display: flex;
+  gap: 28px 54px;
+  align-items: center;
+  padding-bottom: 30px;
+}
+.portfolio-detail-head h1 { margin-top: 9px; }
+.portfolio-detail-head > div:first-child { flex: 1; }
+.portfolio-detail-head .project-visual {
+  width: min(45%, 460px);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.portfolio-project-summary {
+  display: grid;
+  grid-template-columns: minmax(190px, 1fr) minmax(0, 2.8fr);
+  gap: 18px 35px;
+  padding-block: 24px;
+  border-block: 1px solid #dddbd6;
+}
+.portfolio-project-summary h2,
+.portfolio-project-notes h2 { font-size: 18px; margin-bottom: 7px; }
+.portfolio-project-summary p,
+.portfolio-project-notes p,
+.portfolio-project-notes li { color: #50534f; font-size: 15px; }
+.portfolio-project-summary .project-context { margin-top: 10px; font-size: 13px; }
+.project-records { margin-block: 16px; }
+.portfolio-project-notes { margin-top: 22px; padding: 15px 18px; background: #f6f5f2; border-radius: 8px; }
+.portfolio-project-notes summary { font-weight: 650; font-size: 15px; cursor: pointer; }
+.portfolio-project-notes summary:focus-visible { outline: 2px solid #6097ff; outline-offset: 4px; }
+.portfolio-project-notes h2 { margin-top: 18px; }
+.portfolio-project-notes li { margin-top: 5px; }
+
+.interest-picker { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 24px 31px; }
+.interest-picker button {
+  border: 1px solid #dedbd4;
+  background: #faf9f6;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.interest-picker button:hover { background: #eceae4; }
+.interest-picker button[aria-pressed="true"] { background: #232422; color: white; border-color: #232422; }
+.interest-summary {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 7px 24px;
+  margin-bottom: 13px;
+}
+.interest-summary h2 { font-size: clamp(23px, 4vw, 34px); }
+.interest-summary p { margin-top: 6px; font-size: 14px; color: #50534f; }
+.interest-preview-stage {
+  position: relative;
+  container-type: size;
+  height: clamp(440px, 59svh, 570px);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.interest-preview-stage .analysis-window,
+.interest-preview-stage .web-browser {
+  top: 52%;
+  width: min(86%, 720px, calc((100cqh - 108px) * 1.65));
+}
+.interest-preview-stage .analysis-orbit { left: max(6%, calc(50% - 415px)); top: 16%; }
+.interest-preview-stage .sequence-poster { bottom: 0; }
+.interest-scrubber { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.interest-scrubber > span { font-size: 13px; color: #50534f; }
+.interest-scrubber input { width: min(55%, 260px); accent-color: #68644d; cursor: pointer; }
+
+@media (max-width: 700px) {
+  :root { --portfolio-header-height: 64px; }
+  .portfolio-header-dark .nav-links { top: calc(var(--portfolio-header-height) - 1px); background: #151514; border-color: #ffffff25; }
+  .portfolio-detail-head { flex-direction: column; align-items: stretch; }
+  .portfolio-detail-head .project-visual { width: 100%; }
+  .portfolio-project-summary { grid-template-columns: 1fr; }
+  .interest-preview-stage .analysis-window,
+  .interest-preview-stage .web-browser { width: 91%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .interest-scrubber { display: none; }
+}
