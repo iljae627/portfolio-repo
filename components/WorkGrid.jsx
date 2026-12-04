@@ -1,59 +1,28 @@
-"use client";
-import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import ProjectVisual from "./ProjectVisual";
-export default function WorkGrid({ projects }) {
-  const [filter, setFilter] = useState("all");
-  const tabs = [
-    ["all", "전체"],
-    ["research", "계속 공부 중"],
-    ["development", "개발"],
-  ];
-  const visible = projects.filter((p) => filter === "all" || p.type === filter);
+import WorkVisual from "./WorkVisual";
+import styles from "./work-gallery.module.css";
+
+export default function WorkGrid({ projects, lead = false }) {
   return (
-    <>
-      <div className="work-toolbar">
-        <div className="filters" aria-label="프로젝트 분야">
-          {tabs.map(([id, label]) => (
-            <button
-              key={id}
-              aria-pressed={filter === id}
-              onClick={() => setFilter(id)}
-            >
-              {label}
-              <span>
-                {id === "all"
-                  ? projects.length
-                  : projects.filter((p) => p.type === id).length}
-              </span>
-            </button>
-          ))}
-        </div>
-      </div>
-      <div className="project-grid" aria-live="polite">
-        {visible.map((p) => (
-          <Link className="project-card" href={`/work/${p.slug}`} key={p.slug}>
-            <ProjectVisual project={p} />
-            <div className="project-info">
-              <div className="meta">
-                <span>{p.category}</span>
-                <span>{p.status}</span>
+    <ul className={styles.grid}>
+      {projects.map((project, index) => (
+        <li className={lead && index === 0 ? styles.lead : undefined} key={project.slug}>
+          <Link className={styles.card} href={`/work/${project.slug}`}>
+            <WorkVisual project={project} lead={lead && index === 0} />
+            <div className={styles.copy}>
+              <div className={styles.meta}>
+                <span>{project.category}</span>
+                <time dateTime={project.date}>{project.date.slice(0, 7).replace("-", ".")}</time>
               </div>
-              <h3>
-                {p.name}
-                <ArrowUpRight size={20} />
-              </h3>
-              <p>{p.short}</p>
-              <div className="tags">
-                {p.tags.map((t) => (
-                  <span key={t}>{t}</span>
-                ))}
-              </div>
+              <h3>{project.name}</h3>
+              <p className={styles.achievement}>{project.achievement}</p>
+              <p className={styles.summary}>{project.short}</p>
+              <ArrowUpRight className={styles.arrow} size={21} strokeWidth={1.5} aria-hidden="true" />
             </div>
           </Link>
-        ))}
-      </div>
-    </>
+        </li>
+      ))}
+    </ul>
   );
 }

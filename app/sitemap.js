@@ -1,13 +1,14 @@
-import { allProjects } from "@/lib/projects";
+import { workSlugs } from "@/lib/portfolio-work";
 export default function sitemap() {
   const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
   return [
     "/",
     "/projects",
+    "/interests",
     "/archive",
     "/about",
     "/sources",
-    ...allProjects.map((p) => `/work/${p.slug}`),
+    ...workSlugs.map(slug => `/work/${slug}`),
   ].map((path) => ({
     url: `${base}${path}`,
     changeFrequency: "monthly",

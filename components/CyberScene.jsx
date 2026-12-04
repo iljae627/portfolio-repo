@@ -45,7 +45,7 @@ export default function CyberScene({kind,control}){
      <div className="web-takeover" data-cyber-study="web-auth" data-min-progress="0.55"><span className="breach-mark" aria-hidden="true">⌁</span><strong>PAGE<br/>MODIFIED</strong><span>권한 없는 화면 변경</span></div>
      <div className="web-scanlines" aria-hidden="true"/>
     </div>
-    <div className="web-status"><span>INPUT → REQUEST → RESPONSE</span><span>스크롤 시뮬레이션</span></div>
+    <div className="web-status"><span>INPUT → REQUEST → RESPONSE</span><span>요청·응답 시뮬레이션</span></div>
    </div>
   </>}
   <StudyOverlay control={control} ready={ready} studyId={studyId} setStudyId={setStudyId}/>
