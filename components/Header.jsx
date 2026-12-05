@@ -1,50 +1,46 @@
 "use client";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Aperture, Archive, ArrowLeft, Briefcase, CircleUserRound, LayoutGrid, ScanLine } from "lucide-react";
+
+const sharedRoutes = new Set(["/", "/showcase", "/projects", "/interests", "/archive", "/about", "/sources"]);
+
+const links = [
+  ["/showcase", "대표 작업", LayoutGrid],
+  ["/projects", "프로젝트", Briefcase],
+  ["/interests", "관심 분야", Aperture],
+  ["/archive", "아카이브", Archive],
+  ["/about", "소개", CircleUserRound],
+];
 
 export default function Header() {
   const path = usePathname();
-  return <Navigation key={path} path={path} />;
-}
+  if (sharedRoutes.has(path) || path.startsWith("/work/")) return null;
 
-function Navigation({ path }) {
-  const [open, setOpen] = useState(false);
   return (
-    <header className={`header portfolio-header${path === "/" ? " portfolio-header-dark" : ""}`}>
-      <div className="shell nav">
-        <Link href="/" className="wordmark" onClick={() => setOpen(false)}>정일재</Link>
-        <button
-          className="menu-toggle"
-          aria-label={open ? "메뉴 닫기" : "메뉴 열기"}
-          aria-expanded={open}
-          aria-controls="navigation"
-          onClick={() => setOpen(!open)}
-        >
-          {open ? <X /> : <Menu />}
-        </button>
-        <nav
-          id="navigation"
-          aria-label="주 메뉴"
-          className={open ? "nav-links open" : "nav-links"}
-        >
-          {[
-            ["/projects", "프로젝트"],
-            ["/interests", "관심 분야"],
-            ["/about", "소개"],
-          ].map(([href, label]) => (
+    <header className="site-header">
+      <div className="shell site-header-inner">
+        <Link href="/showcase" className="site-brand">
+          <span><ScanLine size={17} strokeWidth={1.85} aria-hidden="true" /></span>
+          정일재
+        </Link>
+        <nav aria-label="주 메뉴" className="glass-dock">
+          {links.map(([href, label, Icon]) => (
             <Link
               key={href}
               href={href}
-              aria-current={path === href || (href === "/projects" && path.startsWith("/work/")) ? "page" : undefined}
-              onClick={() => setOpen(false)}
+              aria-current={path === href ? "page" : href === "/projects" && path.startsWith("/work/") ? "location" : undefined}
+              prefetch={href === "/archive" ? false : undefined}
             >
-              {label}
+              <Icon size={19} strokeWidth={1.7} aria-hidden="true" />
+              <span>{label}</span>
             </Link>
           ))}
         </nav>
-        <a className="nav-contact" href="mailto:iljae627@gmail.com">연락하기 <ArrowUpRight size={15} aria-hidden="true" /></a>
+        <a className="site-contact site-overview-link" href="/">
+          <ArrowLeft size={16} aria-hidden="true" /> <span>첫 화면</span>
+        </a>
       </div>
     </header>
   );
