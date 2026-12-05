@@ -36,6 +36,11 @@ export default function BusinessCard() {
   }
 
   function pointerMove(event) {
+    if (event.pointerType === "mouse" && !gesture.current) {
+      const bounds = event.currentTarget.getBoundingClientRect();
+      surface.current.style.setProperty("--shine-x", (((event.clientX - bounds.left) / bounds.width) * 100) + "%");
+      surface.current.style.setProperty("--shine-y", (((event.clientY - bounds.top) / bounds.height) * 100) + "%");
+    }
     const drag = gesture.current;
     if (drag?.pointerId !== event.pointerId) return;
     const dx = event.clientX - drag.x;
@@ -71,6 +76,10 @@ export default function BusinessCard() {
         onPointerDown={pointerDown}
         onPointerMove={pointerMove}
         onPointerUp={pointerEnd}
+        onPointerLeave={() => {
+          surface.current.style.removeProperty("--shine-x");
+          surface.current.style.removeProperty("--shine-y");
+        }}
         onPointerCancel={pointerEnd}
         onLostPointerCapture={pointerEnd}
         onKeyDown={keyDown}

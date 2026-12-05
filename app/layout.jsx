@@ -1,4 +1,5 @@
 import "./globals.css";
+import "./glass.css";
 import Header from "@/components/Header";
 import Link from "next/link";
 const site = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
@@ -23,7 +24,7 @@ export default function Layout({ children }) {
         </a>
         <Header />
         {children}
-        <footer className="footer shell">
+        <footer className="footer shell site-footer">
           <div>
             <span>© 2026 정일재</span>
             <Link href="/archive">아카이브</Link>

@@ -1,37 +1,28 @@
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { milestones } from "@/lib/projects";
+import PortfolioEntry from "@/components/PortfolioEntry";
+import BusinessCard from "@/components/BusinessCard";
+import nameCard from "@/app/home.module.css";
+import styles from "../entry.module.css";
 
-export const metadata = { title: "소개", description: "정일재의 전공, 주요 활동과 연락처." };
+export const metadata = { title: "소개", description: "정일재의 전공과 분석 작업에 대한 소개." };
 
 export default function About() {
   return (
-    <main id="main" className="shell portfolio-page">
-      <h1>정일재</h1>
-      <p className="portfolio-intro">중부대학교 정보보호학과에서 공부합니다. 디지털 포렌식과 Android 앱 분석에 관심이 있고, CTF와 팀 프로젝트에서 분석과 도구 개발을 경험했습니다.</p>
-      <Link href="/interests" className="portfolio-link">관심 분야 <ArrowUpRight size={16} aria-hidden="true" /></Link>
-      <section className="portfolio-section" aria-labelledby="milestones">
-        <div className="portfolio-section-heading"><h2 id="milestones">주요 활동</h2></div>
-        <ul className="portfolio-milestones">
-          {milestones.slice(0, 3).map(item => (
-            <li key={item.title}>
-              <a href={item.url}>
-                <time>{item.date}</time>
-                <span>{item.title}</span>
-                <ArrowUpRight size={17} aria-hidden="true" />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <section aria-labelledby="about-contact">
-        <div className="portfolio-section-heading"><h2 id="about-contact">연락처</h2></div>
+    <PortfolioEntry view="about">
+      <div className={styles.detailIntro}>
+        <h1>소개</h1>
+        <p>중부대학교 정보보호학과 정일재입니다. 분석에서 관찰한 사실과 해석을 구분하고, 검증한 범위를 기록하는 데 관심이 있습니다.</p>
+      </div>
+      <div className={styles.endSpace}>
         <div className="portfolio-contact-links">
-          <a className="portfolio-link" href="mailto:iljae627@gmail.com">iljae627@gmail.com <ArrowUpRight size={15} aria-hidden="true" /></a>
-          <a className="portfolio-link" href="https://github.com/iljae627">GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>
-          <a className="portfolio-link" href="https://iljae627.github.io">기술 블로그 <ArrowUpRight size={15} aria-hidden="true" /></a>
+          <a className="portfolio-link" href="/resume-iljae-jeong.pdf">이력서 PDF</a>
+          <a className="portfolio-link" href="mailto:iljae627@gmail.com">이메일</a>
+          <a className="portfolio-link" href="https://github.com/iljae627">GitHub</a>
         </div>
-      </section>
-    </main>
+        <details className="portfolio-project-notes">
+          <summary>3D 명함 보기</summary>
+          <div className={nameCard.nameCardPanel}><BusinessCard /></div>
+        </details>
+      </div>
+    </PortfolioEntry>
   );
 }

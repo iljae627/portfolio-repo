@@ -91,7 +91,7 @@ export default function ArchiveExplorer({ items }) {
         {filtered.slice((current - 1) * 12, current * 12).map((x) => (
           <article className="archive-entry" key={x.id}>
           <ArchiveThumbnail item={x} />
-          <a className="archive-link" href={x.url} target="_blank" rel="noreferrer">
+          <a className="archive-link" href={x.url} target={x.url.startsWith("/") ? undefined : "_blank"} rel="noreferrer">
             <div className="archive-item-content">
               <h2>{x.title}</h2>
               <div className="archive-item-meta"><span>{x.source}</span><span aria-hidden="true">·</span><time dateTime={x.date}>{x.date}</time>{x.fork && <span>Fork</span>}</div>

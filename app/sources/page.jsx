@@ -1,3 +1,4 @@
+import PortfolioEntry from "@/components/PortfolioEntry";
 import snapshot from "@/data/source-snapshot.json";
 import { getSyncStatus } from "@/lib/sync-status";
 export const dynamic = "force-dynamic";
@@ -7,7 +8,7 @@ export default async function Sources() {
   const names = { github: "GitHub", technical: "기술 블로그", naver: "네이버 블로그" };
   const time = (date) => date ? new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", dateStyle: "medium", timeStyle: "short" }).format(new Date(date)) : "아직 없음";
   return (
-    <main id="main" className="shell section prose">
+    <PortfolioEntry view="sources"><div className="section prose">
       <span className="eyebrow">출처와 동기화 현황</span>
       <h1>기록의 근거</h1>
       <h2>확인한 공개 자료</h2>
@@ -38,6 +39,6 @@ export default async function Sources() {
       {sync.length ? <ul>{sync.map(row => <li key={row._id}>
         {names[row._id]} — 최근 확인: {time(row.checkedAt)} · {row.status === "ok" ? `정상 (${row.scanned}건 확인, 신규 ${row.added}건, 갱신 ${row.updated}건)` : "연결 오류, 기존 기록 유지"} · 최근 성공: {time(row.lastSuccessAt)}
       </li>)}</ul> : <p>아직 동기화 기록이 없거나 상태를 불러올 수 없습니다.</p>}
-    </main>
+    </div></PortfolioEntry>
   );
 }
