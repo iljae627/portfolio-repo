@@ -4,24 +4,26 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Aperture, Archive, ArrowLeft, Briefcase, CircleUserRound, LayoutGrid, ScanLine } from "lucide-react";
 
-const sharedRoutes = new Set(["/", "/showcase", "/projects", "/interests", "/archive", "/about", "/sources"]);
-
 const links = [
-  ["/showcase", "대표 작업", LayoutGrid],
-  ["/projects", "프로젝트", Briefcase],
+  ["/showcase", "대표 프로젝트", LayoutGrid],
+  ["/projects", "다른 프로젝트", Briefcase],
   ["/interests", "관심 분야", Aperture],
   ["/archive", "아카이브", Archive],
   ["/about", "소개", CircleUserRound],
 ];
 
-export default function Header() {
+export default function Header({ featuredPaths }) {
   const path = usePathname();
-  if (sharedRoutes.has(path) || path.startsWith("/work/")) return null;
+  const home = path === "/";
+  const activePath = path === "/sources" ? "/archive"
+    : featuredPaths.includes(path) ? "/showcase"
+    : path?.startsWith("/work/") ? "/projects"
+    : path;
 
   return (
     <header className="site-header">
       <div className="shell site-header-inner">
-        <Link href="/showcase" className="site-brand">
+        <Link href="/" className="site-brand" aria-label="정일재 첫 화면">
           <span><ScanLine size={17} strokeWidth={1.85} aria-hidden="true" /></span>
           정일재
         </Link>
@@ -30,7 +32,7 @@ export default function Header() {
             <Link
               key={href}
               href={href}
-              aria-current={path === href ? "page" : href === "/projects" && path.startsWith("/work/") ? "location" : undefined}
+              aria-current={activePath === href ? (path === href ? "page" : "location") : undefined}
               prefetch={href === "/archive" ? false : undefined}
             >
               <Icon size={19} strokeWidth={1.7} aria-hidden="true" />
@@ -38,9 +40,16 @@ export default function Header() {
             </Link>
           ))}
         </nav>
-        <a className="site-contact site-overview-link" href="/">
-          <ArrowLeft size={16} aria-hidden="true" /> <span>첫 화면</span>
-        </a>
+        {home ? (
+          <div className="site-shortcuts">
+            <a href="#selected-work">대표 성과</a>
+            <a href="#contact">연락처</a>
+          </div>
+        ) : (
+          <Link className="site-contact" href="/">
+            <ArrowLeft size={16} aria-hidden="true" /> 첫 화면
+          </Link>
+        )}
       </div>
     </header>
   );

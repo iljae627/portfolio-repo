@@ -1,6 +1,7 @@
 import "./globals.css";
 import "./glass.css";
 import Header from "@/components/Header";
+import { featuredWork } from "@/lib/portfolio-work";
 import Link from "next/link";
 const site = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 export const metadata = {
@@ -22,7 +23,7 @@ export default function Layout({ children }) {
         <a href="#main" className="skip-link">
           본문으로 이동
         </a>
-        <Header />
+        <Header featuredPaths={featuredWork.map(project => "/work/" + project.slug)} />
         {children}
         <footer className="footer shell site-footer">
           <div>
