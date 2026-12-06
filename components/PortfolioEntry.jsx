@@ -29,25 +29,8 @@ export default function PortfolioEntry({ view = "overview", returnTo, children }
   const next = index < 0 ? null : sections[index + 1];
 
   return (
-    <main id="main" className={`portfolio-entry ${styles.page} ${overview ? styles.overview : styles.detail}`}>
+    <main id="main" className={`portfolio-entry ${styles.page} ${overview ? "portfolio-home " + styles.overview : styles.detail}`}>
       <div className={styles.wrap}>
-        <header className={styles.header}>
-          <a href="/" className={styles.wordmark} aria-label="정일재 첫 화면">정일재</a>
-          {overview ? (
-            <nav aria-label="소개 메뉴"><a href="#selected-work">대표 성과</a><a href="#contact">연락처</a></nav>
-          ) : (
-            <nav aria-label="상세 포트폴리오" className={styles.innerNav}>
-              {sections.slice(1).map(section => (
-                <Link key={section.id} href={section.href}
-                  aria-current={section.id === current ? (index < 0 ? "location" : "page") : undefined}
-                  prefetch={section.id === "archive" ? false : undefined}
-                >
-                  {section.label}
-                </Link>
-              ))}
-            </nav>
-          )}
-        </header>
         {previous && <SideLink section={previous} back />}
         {next && <SideLink section={next} fullDocument={overview} />}
         <div className={styles.body}>{children}</div>
